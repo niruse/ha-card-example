@@ -3,12 +3,17 @@
 `example_weather_card.py` is a generic example. It contains no names, addresses or real sensors. Replace the values in CAPITALS.
 
 ## 1. What the card needs
-- Data: a weather entity (`weather.*`) and alert sensors (`binary_sensor.*`).
+Entities that must exist in Home Assistant:
+- A weather entity (`weather.*`) from any weather integration.
+- Optional alert sensors (`binary_sensor.*`). Missing or off sensors leave the card teal.
+
+Frontend requirement: the button-card card, installed from HACS (HACS → Frontend → button-card).
+
 - Display: formatted text using HTML and CSS.
 - Rules: an hour-based greeting and a background color based on alerts.
 
 ## 2. Card structure
-Home Assistant shows cards from YAML or JSON configuration. This card is a `custom:button-card`, a custom integration that allows JavaScript templates inside `[[[ ... ]]]`.
+Home Assistant shows cards from YAML or JSON configuration. This card is a `custom:button-card`. It is a frontend card installed through HACS, not a Home Assistant integration. It allows JavaScript templates inside `[[[ ... ]]]`.
 
 | Field | Purpose |
 |---|---|
@@ -38,3 +43,7 @@ For a dashboard managed in code, do the same through a script that updates the c
 - **Empty card:** check the entity name in Developer Tools, States.
 - **Card does not update:** add the entity to `triggers_update`.
 - **JavaScript syntax error:** the card disappears without a message. Check the browser console.
+
+## 6. What this example does not cover
+- The tests check only the generated JSON. The card has not been rendered in a real Home Assistant instance from this repository.
+- The live dashboard that inspired this example uses extra styling (`card_mod`). This example does not.
