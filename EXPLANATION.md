@@ -44,6 +44,9 @@ For a dashboard managed in code, do the same through a script that updates the c
 - **Card does not update:** add the entity to `triggers_update`.
 - **JavaScript syntax error:** the card disappears without a message. Check the browser console.
 
-## 6. What this example does not cover
+## 6. Matching the live design
+The card uses the same values as the live card: gradient colors, 22px radius, shadow, 18px padding, white text, font sizes, and a single `body` grid area. The three `show_*` fields are `false` so button-card does not print the entity name, icon or state. Remove them and the card will show extra text.
+
+## 7. What this example does not cover
 - The tests check only the generated JSON. The card has not been rendered in a real Home Assistant instance from this repository.
 - The live dashboard that inspired this example uses extra styling (`card_mod`). This example does not.

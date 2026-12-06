@@ -25,10 +25,18 @@ class CardTests(unittest.TestCase):
         body = self.card["custom_fields"]["body"]
         self.assertTrue(body.startswith("[[[ ") and body.endswith(" ]]]"))
 
-    def test_background_uses_both_colors(self):
-        bg = self.card["styles"]["card"][2]["background"]
-        self.assertIn(ex.RED, bg)
-        self.assertIn(ex.TEAL, bg)
+    def test_background_uses_both_gradients(self):
+        bg = next(d["background"] for d in self.card["styles"]["card"] if "background" in d)
+        self.assertIn(ex.RED_GRADIENT, ex.BACKGROUND_JS)
+        self.assertIn(ex.TEAL_GRADIENT, ex.BACKGROUND_JS)
+        self.assertTrue(bg.startswith("[[[ ") and bg.endswith(" ]]]"))
+
+    def test_native_labels_are_hidden(self):
+        for key in ("show_name", "show_icon", "show_state"):
+            self.assertIs(self.card[key], False)
+
+    def test_grid_is_single_body_area(self):
+        self.assertEqual(self.card["styles"]["grid"], [{"grid-template-areas": '"body"'}])
 
     def test_greeting_is_in_english(self):
         self.assertIn("Good morning", self.card["custom_fields"]["body"])
